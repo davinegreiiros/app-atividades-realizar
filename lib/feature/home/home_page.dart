@@ -22,6 +22,38 @@ class HomePageState extends State<HomePage> {
     });
   }
 
+  //create new task
+  final _controller = TextEditingController();
+  void createNewTask() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.yellow,
+          title: const Text('Nova Atividade'),
+          content: TextField(
+            controller: _controller,
+            decoration: const InputDecoration(
+              hintText: 'Adicione uma nova atividade',
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  toDoList.add([_controller.text, false]);
+                  _controller.clear();
+                });
+                Navigator.of(context).pop();
+              },
+              child: const Text('Adicionar'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,6 +61,10 @@ class HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: const Text('Atividades Realizadas'),
           elevation: 0,
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: createNewTask,
+          child: const Icon(Icons.add),
         ),
         body: ListView.builder(
           itemCount: toDoList.length,
